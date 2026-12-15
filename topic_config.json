@@ -1,0 +1,20 @@
+{
+  "code": "G03",
+  "title": "具身智能异常数据仿真生成与高效质检",
+  "direction": "格造社合作专区",
+  "required_packages": [
+    "torch",
+    "cv2",
+    "numpy"
+  ],
+  "required_commands": [
+    "ffmpeg",
+    "git"
+  ],
+  "required_paths": [
+    "data/robot_normal"
+  ],
+  "hardware_notes": [
+    "机器人轨迹数据与仿真环境待确认；小样本本地可跑"
+  ]
+}
