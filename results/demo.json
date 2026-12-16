@@ -1,0 +1,82 @@
+{
+  "disclaimer": "合成异常≠真实异常分布：本 demo 为合成 6 维正弦+噪声轨迹与规则注入异常，仅验证管线与口径，不代表真实机器人异常检出水平。",
+  "data": "synthetic (6-dim smooth sine + gaussian noise, T=200)",
+  "config": {
+    "n_normal": 20,
+    "n_per_anomaly_type": 10,
+    "anomaly_types": [
+      "dropout_repeat",
+      "spike",
+      "freeze",
+      "noise",
+      "drift"
+    ],
+    "default_threshold": 0.18,
+    "seeds": "normal 1000..1019; anomaly 2000+k*100+i (k=type index)"
+  },
+  "at_default_threshold": {
+    "detection_rate": 0.8957219251336899,
+    "fpr_scope_note": "false_positive_rate pools unlabeled steps of all samples",
+    "false_positive_rate": 0.011803075011647771,
+    "false_positive_rate_on_normal_only": 0.00025,
+    "per_type": {
+      "dropout_repeat": {
+        "n_samples": 10,
+        "labeled_steps": 107,
+        "detection_rate": 1.0
+      },
+      "spike": {
+        "n_samples": 10,
+        "labeled_steps": 10,
+        "detection_rate": 1.0
+      },
+      "freeze": {
+        "n_samples": 10,
+        "labeled_steps": 178,
+        "detection_rate": 0.9438202247191011
+      },
+      "noise": {
+        "n_samples": 10,
+        "labeled_steps": 310,
+        "detection_rate": 0.867741935483871
+      },
+      "drift": {
+        "n_samples": 10,
+        "labeled_steps": 517,
+        "detection_rate": 0.8723404255319149
+      }
+    }
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.08,
+      "detection_rate": 0.9973262032085561,
+      "false_positive_rate": 0.7471657089610187
+    },
+    {
+      "threshold": 0.12,
+      "detection_rate": 0.9714795008912656,
+      "false_positive_rate": 0.10552880882124553
+    },
+    {
+      "threshold": 0.18,
+      "detection_rate": 0.8957219251336899,
+      "false_positive_rate": 0.011803075011647771
+    },
+    {
+      "threshold": 0.25,
+      "detection_rate": 0.7406417112299465,
+      "false_positive_rate": 0.007454573691567014
+    },
+    {
+      "threshold": 0.35,
+      "detection_rate": 0.4554367201426025,
+      "false_positive_rate": 0.004270849510793601
+    },
+    {
+      "threshold": 0.5,
+      "detection_rate": 0.30213903743315507,
+      "false_positive_rate": 0.003183724180773412
+    }
+  ]
+}
